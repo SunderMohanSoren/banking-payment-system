@@ -20,9 +20,9 @@ pipeline {
             }
         }
 
-        stage('Unit Tests') {
+        stage('Unit Tests & Code Coverage') {
             steps {
-                sh 'mvn test'
+                sh 'mvn test jacoco:report'
             }
         }
 
@@ -31,7 +31,8 @@ pipeline {
                 withSonarQubeEnv('SonarQube-Local') {
                     sh '''
                         mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.2.0.4988:sonar \
-                          -Dsonar.projectKey=Banking-Payment-System
+                          -Dsonar.projectKey=Banking-Payment-System \
+                          -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
                     '''
                 }
             }
