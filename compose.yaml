@@ -1,6 +1,6 @@
 services:
   banking-payment-app:
-    image: banking-payment-system:v1
+    image: banking-payment-system:boot4-noble
     container_name: banking-payment-app-compose
     ports:
       - "8091:8090"
