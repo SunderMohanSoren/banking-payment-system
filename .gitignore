@@ -36,3 +36,7 @@ build/
 .env
 .env.*
 !.env.example
+
+# Generated and unnecessary project files
+banking-project.zip
+classpath.txt
