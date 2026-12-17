@@ -57,6 +57,34 @@ pipeline {
                 '''
             }
         }
+
+        stage('Docker Hub Push') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'dockerhub-creds',
+                        usernameVariable: 'DOCKERHUB_USERNAME',
+                        passwordVariable: 'DOCKERHUB_PASSWORD'
+                    )
+                ]) {
+                    sh '''
+                        set +x
+
+                        echo "$DOCKERHUB_PASSWORD" | docker login \
+                          -u "$DOCKERHUB_USERNAME" \
+                          --password-stdin
+
+                        docker tag banking-payment-system:boot4-noble \
+                          "$DOCKERHUB_USERNAME/banking-payment-system:boot4-noble"
+
+                        docker push \
+                          "$DOCKERHUB_USERNAME/banking-payment-system:boot4-noble"
+
+                        docker logout
+                    '''
+                }
+            }
+        }
     }
 
     post {
