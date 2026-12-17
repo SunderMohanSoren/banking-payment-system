@@ -41,7 +41,7 @@ pipeline {
         stage('Docker Build') {
             steps {
                 sh '''
-                    docker build -t banking-payment-system:boot4-noble .
+                    docker build -t banking-payment-system:boot4-metrics-v1 .
                 '''
             }
         }
@@ -53,7 +53,7 @@ pipeline {
                       --timeout 20m \
                       --severity HIGH,CRITICAL \
                       --exit-code 0 \
-                      banking-payment-system:boot4-noble
+                      banking-payment-system:boot4-metrics-v1
                 '''
             }
         }
@@ -74,11 +74,11 @@ pipeline {
                           -u "$DOCKERHUB_USERNAME" \
                           --password-stdin
 
-                        docker tag banking-payment-system:boot4-noble \
-                          "$DOCKERHUB_USERNAME/banking-payment-system:boot4-noble"
+                        docker tag banking-payment-system:boot4-metrics-v1 \
+                          "$DOCKERHUB_USERNAME/banking-payment-system:boot4-metrics-v1"
 
                         docker push \
-                          "$DOCKERHUB_USERNAME/banking-payment-system:boot4-noble"
+                          "$DOCKERHUB_USERNAME/banking-payment-system:boot4-metrics-v1"
 
                         docker logout
                     '''

@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: banking-payment-app
-          image: deep2025sms/banking-payment-system:boot4-noble
+          image: deep2025sms/banking-payment-system:boot4-metrics-v1
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8090
