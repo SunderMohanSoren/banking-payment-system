@@ -50,6 +50,7 @@ pipeline {
             steps {
                 sh '''
                     trivy image \
+                      --timeout 20m \
                       --severity HIGH,CRITICAL \
                       --exit-code 0 \
                       banking-payment-system:boot4-noble
