@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: banking-payment-app
+  namespace: banking-payment-system
+  labels:
+    app: banking-payment-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: banking-payment-app
+  template:
+    metadata:
+      labels:
+        app: banking-payment-app
+    spec:
+      containers:
+        - name: banking-payment-app
+          image: deep2025sms/banking-payment-system:boot4-noble
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8090
+          env:
+            - name: DB_URL
+              value: jdbc:postgresql://banking-db:5432/bankingdb
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: banking-db-credentials
+                  key: DB_USERNAME
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: banking-db-credentials
+                  key: DB_PASSWORD

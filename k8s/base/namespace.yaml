@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: banking-payment-system
+  labels:
+    app: banking-payment-system
+    environment: development
