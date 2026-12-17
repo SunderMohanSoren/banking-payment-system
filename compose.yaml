@@ -1,0 +1,17 @@
+services:
+  banking-payment-app:
+    image: banking-payment-system:v1
+    container_name: banking-payment-app-compose
+    ports:
+      - "8091:8090"
+    env_file:
+      - .env
+    environment:
+      DB_URL: jdbc:postgresql://banking-db:5432/bankingdb
+    networks:
+      - banking-network
+
+networks:
+  banking-network:
+    external: true
+    name: banking-portal_default
