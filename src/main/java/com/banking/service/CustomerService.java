@@ -1,9 +1,11 @@
 
 package com.banking.service;
 
-import com.banking.exception.ResourceNotFoundException;
+import com.banking.dto.CustomerDTO;
 import com.banking.entity.Customer;
+import com.banking.exception.ResourceNotFoundException;
 import com.banking.repository.CustomerRepository;
+
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -17,35 +19,73 @@ public class CustomerService {
         this.repository = repository;
     }
 
-    public Customer createCustomer(Customer customer) {
-        return repository.save(customer);
+    // Convert Entity to DTO
+    private CustomerDTO convertToDTO(Customer customer) {
+        return new CustomerDTO(
+                customer.getId(),
+                customer.getName(),
+                customer.getEmail(),
+                customer.getPhone()
+        );
     }
 
-    public List<Customer> getAllCustomers() {
-        return repository.findAll();
+    // Convert DTO to Entity
+    private Customer convertToEntity(CustomerDTO dto) {
+        Customer customer = new Customer();
+        customer.setName(dto.getName());
+        customer.setEmail(dto.getEmail());
+        customer.setPhone(dto.getPhone());
+        return customer;
     }
 
-    public Customer getCustomerById(Long id) {
-    return repository.findById(id)
-            .orElseThrow(() ->
-                new ResourceNotFoundException(
-                    "Customer not found with ID: " + id
-                )
-            );
-     }
+    public CustomerDTO createCustomer(CustomerDTO dto) {
+        Customer customer = convertToEntity(dto);
+        Customer savedCustomer = repository.save(customer);
+        return convertToDTO(savedCustomer);
+    }
 
-    public Customer updateCustomer(Long id, Customer updated) {
-        Customer customer = getCustomerById(id);
+    public List<CustomerDTO> getAllCustomers() {
+        return repository.findAll()
+                .stream()
+                .map(this::convertToDTO)
+                .toList();
+    }
 
-        customer.setName(updated.getName());
-        customer.setEmail(updated.getEmail());
-        customer.setPhone(updated.getPhone());
+    public CustomerDTO getCustomerById(Long id) {
+        Customer customer = repository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Customer not found with ID: " + id
+                        )
+                );
 
-        return repository.save(customer);
+        return convertToDTO(customer);
+    }
+
+    public CustomerDTO updateCustomer(Long id, CustomerDTO dto) {
+        Customer customer = repository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Customer not found with ID: " + id
+                        )
+                );
+
+        customer.setName(dto.getName());
+        customer.setEmail(dto.getEmail());
+        customer.setPhone(dto.getPhone());
+
+        Customer updatedCustomer = repository.save(customer);
+        return convertToDTO(updatedCustomer);
     }
 
     public void deleteCustomer(Long id) {
-        Customer customer = getCustomerById(id);
+        Customer customer = repository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Customer not found with ID: " + id
+                        )
+                );
+
         repository.delete(customer);
     }
 }

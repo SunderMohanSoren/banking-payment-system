@@ -1,7 +1,7 @@
 
 package com.banking.controller;
 
-import com.banking.entity.Customer;
+import com.banking.dto.CustomerDTO;
 import com.banking.service.CustomerService;
 
 import jakarta.validation.Valid;
@@ -23,26 +23,26 @@ public class CustomerController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Customer createCustomer(
-            @Valid @RequestBody Customer customer) {
-        return service.createCustomer(customer);
+    public CustomerDTO createCustomer(
+            @Valid @RequestBody CustomerDTO customerDTO) {
+        return service.createCustomer(customerDTO);
     }
 
     @GetMapping
-    public List<Customer> getAllCustomers() {
+    public List<CustomerDTO> getAllCustomers() {
         return service.getAllCustomers();
     }
 
     @GetMapping("/{id}")
-    public Customer getCustomerById(@PathVariable Long id) {
+    public CustomerDTO getCustomerById(@PathVariable Long id) {
         return service.getCustomerById(id);
     }
 
     @PutMapping("/{id}")
-    public Customer updateCustomer(
+    public CustomerDTO updateCustomer(
             @PathVariable Long id,
-            @Valid @RequestBody Customer customer) {
-        return service.updateCustomer(id, customer);
+            @Valid @RequestBody CustomerDTO customerDTO) {
+        return service.updateCustomer(id, customerDTO);
     }
 
     @DeleteMapping("/{id}")

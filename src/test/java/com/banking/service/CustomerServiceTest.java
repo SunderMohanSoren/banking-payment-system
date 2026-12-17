@@ -1,6 +1,7 @@
 
 package com.banking.service;
 
+import com.banking.dto.CustomerDTO;
 import com.banking.entity.Customer;
 import com.banking.exception.ResourceNotFoundException;
 import com.banking.repository.CustomerRepository;
@@ -29,33 +30,42 @@ class CustomerServiceTest {
     private CustomerService customerService;
 
     private Customer customer;
+    private CustomerDTO customerDTO;
 
     @BeforeEach
     void setUp() {
         customer = new Customer(
-            "Test User",
-            "test@example.com",
-            "9876543210"
+                "Test User",
+                "test@example.com",
+                "9876543210"
         );
         customer.setId(1L);
+
+        customerDTO = new CustomerDTO(
+                1L,
+                "Test User",
+                "test@example.com",
+                "9876543210"
+        );
     }
 
     @Test
     void testCreateCustomer() {
-        when(repository.save(customer)).thenReturn(customer);
+        when(repository.save(any(Customer.class))).thenReturn(customer);
 
-        Customer result = customerService.createCustomer(customer);
+        CustomerDTO result = customerService.createCustomer(customerDTO);
 
         assertNotNull(result);
+        assertEquals(1L, result.getId());
         assertEquals("Test User", result.getName());
-        verify(repository, times(1)).save(customer);
+        verify(repository, times(1)).save(any(Customer.class));
     }
 
     @Test
     void testGetAllCustomers() {
         when(repository.findAll()).thenReturn(List.of(customer));
 
-        List<Customer> result = customerService.getAllCustomers();
+        List<CustomerDTO> result = customerService.getAllCustomers();
 
         assertEquals(1, result.size());
         assertEquals("Test User", result.get(0).getName());
@@ -66,7 +76,7 @@ class CustomerServiceTest {
     void testGetCustomerById() {
         when(repository.findById(1L)).thenReturn(Optional.of(customer));
 
-        Customer result = customerService.getCustomerById(1L);
+        CustomerDTO result = customerService.getCustomerById(1L);
 
         assertEquals(1L, result.getId());
         assertEquals("Test User", result.getName());
@@ -78,8 +88,8 @@ class CustomerServiceTest {
         when(repository.findById(999L)).thenReturn(Optional.empty());
 
         assertThrows(
-            ResourceNotFoundException.class,
-            () -> customerService.getCustomerById(999L)
+                ResourceNotFoundException.class,
+                () -> customerService.getCustomerById(999L)
         );
 
         verify(repository).findById(999L);
