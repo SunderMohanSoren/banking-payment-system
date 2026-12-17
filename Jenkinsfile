@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -22,6 +23,17 @@ pipeline {
         stage('Unit Tests') {
             steps {
                 sh 'mvn test'
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube-Local') {
+                    sh '''
+                        mvn sonar:sonar \
+                          -Dsonar.projectKey=Banking-Payment-System
+                    '''
+                }
             }
         }
     }
